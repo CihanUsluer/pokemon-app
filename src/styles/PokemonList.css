@@ -1,0 +1,121 @@
+.pokemon-list-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 40px 20px;
+}
+
+.pokemon-list-header {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+/* Pokemon Logo */
+.pokemon-logo {
+  max-width: 400px;
+  width: 100%;
+  height: auto;
+  margin-bottom: 20px;
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.3));
+  animation: logoFloat 3s ease-in-out infinite;
+}
+
+@keyframes logoFloat {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.subtitle {
+  font-size: 18px;
+  color: #555;
+  margin-bottom: 30px;
+}
+
+/* Evrensel Arama Kutusu */
+.search-container {
+  margin-top: 30px;
+  display: flex;
+  justify-content: center;
+}
+
+.search-input {
+  width: 100%;
+  max-width: 400px;
+  padding: 12px 20px;
+  font-size: 16px;
+  border: 2px solid #ddd;
+  border-radius: 25px;
+  outline: none;
+  background-color: white;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+}
+
+.search-input:focus {
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+  border-color: #aaa;
+  transform: translateY(-2px);
+}
+
+/* Pokemon Grid */
+.pokemon-grid {
+  display: grid;
+  gap: 20px;
+  margin-top: 30px;
+  /* Varsayılan: 4 sütun */
+  grid-template-columns: repeat(4, 1fr);
+}
+
+/* Sonuç Bulunamadı */
+.no-results {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 60px 20px;
+  color: #555;
+  font-size: 20px;
+}
+
+/* Responsive Breakpoints */
+
+/* Pencereli ekran için css düzenlemeleri */
+@media (max-width: 1024px) {
+  .pokemon-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+
+@media (max-width: 768px) {
+  .pokemon-logo {
+    max-width: 280px;
+  }
+
+  .pokemon-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+  }
+}
+
+
+
+@media (max-width: 600px) {
+  .pokemon-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+}
+
+
+
+@media (max-width: 400px) {
+  .pokemon-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .pokemon-logo {
+    max-width: 220px;
+  }
+}
